@@ -1,0 +1,53 @@
+{
+  "gebiet": "Kanton Basel-Landschaft",
+  "beobachtungszeitraum": {
+    "von": "1996-01-01",
+    "bis": "2026-12-15",
+    "jahre": "30.95751452801905583276864001"
+  },
+  "inputs": {
+    "gebaeude": "Datendummyi/gebaeudestamm_dummy.csv",
+    "schaeden": "Datendummyi/historische_schaeden.csv",
+    "gefahren_szenarien": null,
+    "ereignishaeufigkeiten": null,
+    "vulnerabilitaet": null
+  },
+  "exposure": {
+    "buildings_total": 5000,
+    "buildings_included": 4750,
+    "buildings_with_eligible_value": 4750,
+    "buildings_excluded_missing_value": 250,
+    "buildings_excluded_below_minimum_value": 0,
+    "minimum_building_value_chf": 20000
+  },
+  "kanton": "BL",
+  "kantonszugehoerigkeit_basis": "fachliche Vorgabe des Nutzers; nicht als CSV-Feld enthalten",
+  "historische_schaeden": {
+    "flood_claims": 2955,
+    "rejected_claims": 558,
+    "out_of_period_claims": 0,
+    "claims_without_amount": 0,
+    "claims_excluded_by_building_filter": 151
+  },
+  "gefahren_szenarien": {
+    "scenario_rows": 0,
+    "event_ids": [],
+    "rows_without_depth": 0,
+    "scenario_file_available": false
+  },
+  "climada_verfuegbar": true,
+  "historischer_jahresverlust_chf": "2796442.20",
+  "referenz_hinweis": "Der annualisierte historische Verlust ist ein Vergleichswert und kein CLIMADA-EAD.",
+  "outputs": {
+    "exposures": "Datendummyi/ead_wasser_bl_exposures.csv",
+    "historische_referenz": "Datendummyi/ead_wasser_bl_historische_referenz.csv"
+  },
+  "status": "blocked",
+  "ead_calculated": false,
+  "blockers": [
+    "No usable flood-depth scenario table is available.",
+    "Annual event frequencies have not been supplied.",
+    "No depth-damage vulnerability table has been supplied.",
+    "The CLIMADA Hazard/Exposure/Impact calculation is not implemented in this preparation scaffold."
+  ]
+}

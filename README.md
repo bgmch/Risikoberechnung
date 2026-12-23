@@ -93,6 +93,58 @@ Ein separater kantonaler Endpunkt wurde nicht verifiziert. Die geodienste.ch-
 API stellt BL-Daten bereit (Feature-Eigenschaft `datenherr = BL`) und ist
 derzeit die nachvollziehbare öffentliche Schnittstelle.
 
+### CLIMADA-EAD-Vorbereitung für Wasser
+
+`climada_ead_wasser_bl.py` ist die vorbereitende Pipeline für eine spätere
+CLIMADA-Modellrechnung. Standardmässig liest sie den Gebäudestamm und die
+historischen Schäden aus `Datendummyi`, exportiert CLIMADA-orientierte
+Gebäude-Exposures und eine annualisierte historische Referenz und schreibt
+einen Bereitschaftsbericht:
+
+```powershell
+python .\climada_ead_wasser_bl.py
+```
+
+Mit `--include-hazard-map` werden zusätzlich die vorhandenen
+Wassertiefen-Szenarien aus der bestehenden Kartenintegration abgerufen:
+
+```powershell
+python .\climada_ead_wasser_bl.py --include-hazard-map
+```
+
+Eine Ausgabe von `climada_datenaufbereitung.py` kann explizit als
+Gebäudequelle verwendet werden:
+
+```powershell
+python .\climada_ead_wasser_bl.py `
+  --buildings .\gebaeude_climada_worst_case.csv
+```
+
+Die Exposure-Ausgabe übernimmt nur Gebäude mit einem vorhandenen
+`GebaeudeNeuwert` von mindestens CHF 20'000. Gebäude ohne Neuwert und mit
+tieferem Neuwert werden ausgeschlossen; die Anzahl beider Gruppen steht im
+Bereitschaftsbericht. Die Kantonszugehörigkeit wird gemäss fachlicher Vorgabe
+als Basel-Landschaft (BL) angenommen, obwohl sie nicht in der CSV steht.
+
+Die optionalen CSV-Eingaben für die spätere Modellierung erwarten:
+
+* Ereignishäufigkeiten: `EreignisId`, `JaehrlicheHaeufigkeit`
+* Tiefen-Schadensfunktion: `Gebaeudeklasse`, `Wassertiefe_m`,
+  `Schadensanteil` (zwischen 0 und 1, mindestens zwei Tiefenpunkte je Klasse)
+
+Die Jährlichkeit der Gefahrenkarte wird absichtlich nicht automatisch in eine
+Ereignishäufigkeit umgerechnet. Bei Verwendung einer Ausgabe von
+`climada_datenaufbereitung.py` nutzt das neue Skript die gespeicherten
+Originalkoordinaten für Exposures; der dort ermittelte Worst-Case-Punkt und
+dessen Tiefe werden nur als Diagnose ausgegeben und nicht als
+ereignisspezifischer Hazard verwendet.
+
+Das Skript berechnet derzeit **keinen modellierten CLIMADA-EAD**. Der Bericht
+weist fehlende Hazard-Szenarien, Ereignishäufigkeiten,
+Vulnerabilitätskurven und CLIMADA-Abhängigkeiten aus. Der annualisierte
+historische Schaden ist nur ein Vergleichswert. Die vorhandenen Dummy-Daten
+sind nicht für eine reale Risikobewertung geeignet.
+
 ### Gebäudepunkte für CLIMADA vorbereiten
 
 `climada_datenaufbereitung.py` lädt standardmässig die aktuellen
